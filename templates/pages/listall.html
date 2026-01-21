@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2 style="margin-bottom:20px;">All Students</h2>
+
+<!-- AG GRID CSS -->
+<!-- <link href="https://cdn.jsdelivr.net/npm/ag-grid-community/styles/ag-grid.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/ag-grid-community/styles/ag-theme-alpine-dark.css" rel="stylesheet"> -->
+<!-- 🔍 SEARCH BAR -->
+<input type="text" id="gridSearch" placeholder="🔍 Search student..." style="
+        width: 300px;
+        padding: 10px 14px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        background: rgba(255,255,255,0.12);
+        color: #fff;
+    ">
+
+<div id="studentGrid" class="ag-theme-alpine-dark" style="height: 550px; width: 100%;">
+</div>
+
+<!-- AG GRID JS -->
+<script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.noStyle.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const columnDefs = [
+            { headerName: "ID", field: "id", width: 80 },
+            { headerName: "First Name", field: "f_name" },
+            { headerName: "Middle Name", field: "m_name" },
+            { headerName: "Last Name", field: "l_name" },
+            { headerName: "DOB", field: "dob" },
+            { headerName: "Gender", field: "gender" },
+            { headerName: "Age", field: "age" },
+            { headerName: "Phone", field: "phone" },
+            { headerName: "Email", field: "email" },
+            { headerName: "Admission", field: "addmission" },
+            { headerName: "Class", field: "class_name" },
+            { headerName: "Address", field: "p_adress" },
+
+            {
+                headerName: "Action",
+                width: 180,
+                cellRenderer: params => `
+                <button onclick="editStudent(${params.data.id})">Update</button>
+                <button onclick="deleteStudent(${params.data.id})">Delete</button>
+            `
+            }
+        ];
+
+        const gridOptions = {
+            columnDefs: columnDefs,
+            rowData: [],
+            pagination: true,
+            paginationPageSize: 10,
+            animateRows: true,
+            defaultColDef: {
+                sortable: true,
+                filter: true,
+                floatingFilter: true,
+                resizable: true
+            }
+        };
+
+        const gridDiv = document.querySelector("#studentGrid");
+        const gridApi = agGrid.createGrid(gridDiv, gridOptions);
+        // 🔍 GLOBAL SEARCH (AG GRID QUICK FILTER)
+        document.getElementById("gridSearch").addEventListener("input", function (e) {
+            gridApi.setGridOption("quickFilterText", e.target.value);
+        });
+
+
+        // 🔥 DATABASE DATA FETCH
+        fetch("/students/data/")
+            .then(res => res.json())
+            .then(data => {
+                gridApi.setGridOption("rowData", data);
+            });
+    });
+
+    /* ================= ACTIONS ================= */
+
+    function editStudent(id) {
+        // alert("Edit ID: " + id); // future edit page
+        window.location.href = `/students_update/${id}/`;
+    }
+
+    function deleteStudent(id) {
+        if (confirm("Are you sure you want to delete?")) {
+            window.location.href = `/students_delete/${id}/`;
+        }
+    }
+</script>
+
+{% endblock %}

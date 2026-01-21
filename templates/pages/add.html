@@ -1,0 +1,344 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<!-- ================= WRAPPER (CSS SAFE) ================= -->
+<div class="form-page">
+
+<!-- ================= STEP 1 ================= -->
+<div class="form-box step" id="step-1">
+    <h2>Add Student</h2>
+
+    <div class="form-row">
+        <input type="text" name="f_name" placeholder="First Name" required>
+        <input type="text" name="m_name" placeholder="Middle Name">
+        <input type="text" name="l_name" placeholder="Last Name" required>
+    </div>
+
+    <div class="form-row">
+        <input type="date" name="dob" title="Date of Birth" required>
+        <select name="gender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+    </div>
+
+    <div class="form-row">
+        <input type="number" name="age" placeholder="Age" required>
+        <input type="text" name="phone" placeholder="Phone" required>
+    </div>
+
+    <div class="form-row">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="date" name="addmission" title="Addmission date" required>
+    </div>
+
+    <div class="form-row">
+        <select name="class_id" required onchange="updateEducation()">
+            <option value="">Select Class</option>
+            {% for cls in class_data %}
+                <option value="{{ cls.id }}" data-name="{{ cls.class_name }}">
+                    {{ cls.class_name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <textarea name="p_adress" placeholder="Permanent Address" required></textarea>
+    <textarea name="r_address" placeholder="Residential Address" required></textarea>
+
+    <button type="button" onclick="validateStep1()">Save & Next</button>
+</div>
+
+<!-- ================= STEP 2 ================= -->
+<div class="form-box step" id="step-2" style="display:none;">
+    <h2>Education Details</h2>
+
+    <div id="education-fields"></div>
+    <div id="marksheets"></div>
+
+    <button type="button" onclick="prevStep()">Previous</button>
+    <button type="button" onclick="validateStep2()">Next</button>
+
+</div>
+
+
+<!-- ================= STEP 3 ================= -->
+<div class="form-box step" id="step-3" style="display:none;">
+    <h2>Documents</h2>
+
+    <div class="form-row">
+        <label>Student Photo (Passport Size)</label>
+        <input type="file" name="student_photo" required>
+    </div>
+
+    <div class="form-row">
+        <label>Aadhaar Card</label>
+        <input type="file" name="aadhaar_image" required>
+    </div>
+
+    <div class="form-row">
+        <label>Student Signature</label>
+        <input type="file" name="signature_image" required>
+    </div>
+
+    <button type="button" onclick="prevStep()">Previous</button>
+    <button type="button" onclick="validateStep3()">Review</button>
+
+</div>
+
+<!-- ================= STEP 4 : REVIEW ================= -->
+<div class="form-box step" id="step-4" style="display:none;">
+    <h2>Review Details</h2>
+
+    <div id="review-data"></div>
+
+    <button type="button" onclick="prevStep()">Previous</button>
+    <button type="button" onclick="downloadPDF()">Download PDF</button>
+
+    <button type="submit">Final Submit</button>
+</div>
+
+
+<!-- ================= STEP CONTROL ================= -->
+<script>
+let currentStep = 1;
+
+function showStep(step) {
+    document.querySelectorAll(".step").forEach(s => s.style.display = "none");
+    document.getElementById("step-" + step).style.display = "block";
+    currentStep = step;
+}
+
+function nextStep() {
+    showStep(currentStep + 1);
+}
+
+function prevStep() {
+    showStep(currentStep - 1);
+}
+
+showStep(1);
+</script>
+
+<!-- ================= STEP-1 VALIDATION ================= -->
+<script>
+function validateStep1() {
+    const step1 = document.getElementById("step-1");
+    const inputs = step1.querySelectorAll("input, select, textarea");
+
+    for (let field of inputs) {
+        if (field.hasAttribute("required") && !field.value.trim()) {
+            field.focus();
+            alert("Please fill all required fields");
+            return;
+        }
+    }
+    nextStep();
+}
+</script>
+
+<!-- ================= CLASS BASED MARKSHEET ================= -->
+<script>
+function updateEducation() {
+
+    let select = document.querySelector("select[name='class_id']");
+    let clsText = select.options[select.selectedIndex].dataset.name;
+
+    if (!clsText) return;
+
+    // 👉 class number nikalna (future proof)
+    let currentClass = parseInt(clsText.match(/\d+/));
+
+    let eduBox = document.getElementById("education-fields");
+    let markBox = document.getElementById("marksheets");
+
+    eduBox.innerHTML = "";
+    markBox.innerHTML = "";
+
+    /* ================= EDUCATION FIELDS ================= */
+
+    // School name hamesha
+    eduBox.innerHTML += `
+        <div class="form-row">
+            <label>School Name</label>
+            <input type="text" name="school_name" required>
+        </div>`;
+
+    // College sirf 10 ke baad
+    if (currentClass > 10) {
+        eduBox.innerHTML += `
+            <div class="form-row">
+                <label>College Name</label>
+                <input type="text" name="college_name" required>
+            </div>`;
+    }
+
+    /* ================= MARKSHEETS ================= */
+
+    // Sirf 10 ke baad marksheets
+    if (currentClass > 10) {
+
+        for (let i = 10; i < currentClass; i++) {
+            markBox.innerHTML += `
+                <div class="form-row">
+                    <label>${i}th Marksheet</label>
+                    <input type="file" name="marksheet_${i}" required>
+                </div>`;
+        }
+    }
+}
+</script>
+<script>
+function validateStep2() {
+    const step2 = document.getElementById("step-2");
+    const fields = step2.querySelectorAll("input");
+
+    for (let field of fields) {
+
+        // sirf required fields check
+        if (field.hasAttribute("required")) {
+
+            // file input validation
+            if (field.type === "file") {
+                if (field.files.length === 0) {
+                    alert("Please upload required marksheets");
+                    field.focus();
+                    return;
+                }
+            }
+
+            // text input validation
+            else {
+                if (field.value.trim() === "") {
+                    alert("Please fill all education details");
+                    field.focus();
+                    return;
+                }
+            }
+        }
+    }
+
+    // ✅ sab sahi hai → next step
+    nextStep();
+}
+</script>
+<script>
+function validateStep3() {
+    const step3 = document.getElementById("step-3");
+    const files = step3.querySelectorAll("input[type='file']");
+
+    for (let file of files) {
+        if (file.hasAttribute("required") && file.files.length === 0) {
+            alert("Please upload all required documents");
+            file.focus();
+            return;
+        }
+    }
+
+    generateReview();   // 🔥 review banana
+    nextStep();         // step-4
+}
+</script>
+<script>
+function generateReview() {
+    const reviewBox = document.getElementById("review-data");
+    reviewBox.innerHTML = "";
+
+    const formData = new FormData(document.querySelector("form"));
+
+    // ❌ fields jo user ko nahi dikhane
+    const hiddenKeys = [
+        "csrfmiddlewaretoken",
+        "step"
+    ];
+
+    // ✅ user friendly labels
+    const labels = {
+        f_name: "First Name",
+        m_name: "Middle Name",
+        l_name: "Last Name",
+        dob: "Date of Birth",
+        gender: "Gender",
+        age: "Age",
+        phone: "Phone Number",
+        email: "Email",
+        addmission: "Admission Date",
+        class_id: "Class",
+        p_adress: "Permanent Address",
+        r_address: "Residential Address",
+        school_name: "School Name",
+        college_name: "College Name",
+        student_photo: "Student Photo",
+        aadhaar_image: "Aadhaar Card",
+        signature_image: "Signature"
+    };
+
+    reviewBox.innerHTML += `<h3>Student Information</h3><hr>`;
+
+    for (let [key, value] of formData.entries()) {
+
+        if (hiddenKeys.includes(key)) continue;
+
+        let label = labels[key] || key.replace("_", " ").toUpperCase();
+
+        // 📁 file handling
+        if (value instanceof File) {
+            reviewBox.innerHTML += `
+                <p><strong>${label}:</strong> ${value.name}</p>
+            `;
+        } 
+        else {
+            reviewBox.innerHTML += `
+                <p><strong>${label}:</strong> ${value}</p>
+            `;
+        }
+    }
+}
+</script>
+
+<script>
+function downloadPDF() {
+
+    // sirf review ka content print ho
+    const reviewContent = document.getElementById("review-data").innerHTML;
+
+    const win = window.open("", "", "height=700,width=900");
+    win.document.write(`
+        <html>
+            <head>
+                <title>Student Admission Form</title>
+                <style>
+                    body {
+                        font-family: Arial, sans-serif;
+                        padding: 20px;
+                    }
+                    h2, h3 {
+                        text-align: center;
+                    }
+                    p {
+                        font-size: 14px;
+                        margin: 6px 0;
+                    }
+                </style>
+            </head>
+            <body>
+                <h2>Student Admission Review</h2>
+                ${reviewContent}
+            </body>
+        </html>
+    `);
+
+    win.document.close();
+    win.focus();
+    win.print();   // 👉 Save as PDF
+}
+</script>
+ 
+
+
+
+{% endblock %}

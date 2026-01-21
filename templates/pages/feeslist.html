@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Fees Records</h2>
+
+<div id="feesGrid"
+     class="ag-theme-alpine-dark" 
+     style="height: 550px; width: 100%;">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ag-grid-community/dist/ag-grid-community.min.noStyle.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const columnDefs = [
+        { headerName: "ID", field: "id", width: 80 },
+        { headerName: "Student Name", 
+          valueGetter: p => p.data.student_name + " " + p.data.student_last 
+        },
+        { headerName: "Class", field: "class_name" },
+        { headerName: "Total Fees", field: "total_fees" },
+        { headerName: "Paid Amount", field: "paid_amount" },
+        { headerName: "Balance", field: "balance_amount" },
+        { headerName: "Payment Mode", field: "payment_mode" },
+        { headerName: "Date", field: "paid_date" },
+    ];
+
+    const gridOptions = {
+        columnDefs: columnDefs,
+        rowData: [],
+        pagination: true,
+        paginationPageSize: 10,
+        defaultColDef: {
+            sortable: true,
+            filter: true,
+            floatingFilter: true,
+            resizable: true
+        }
+    };
+
+    const gridDiv = document.querySelector("#feesGrid");
+    const gridApi = agGrid.createGrid(gridDiv, gridOptions);
+
+    fetch("fees_data")
+        .then(res => res.json())
+        .then(data => {
+            gridApi.setGridOption("rowData", data);
+        });
+});
+</script>
+
+{% endblock %}

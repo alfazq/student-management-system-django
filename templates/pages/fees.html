@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+
+    <!-- Student -->
+    <label>Student</label>
+    <select name="student_id" id="studentSelect" required onchange="setStudentData(this)">
+        <option value="">Select Student</option>
+        {% for s in student %}
+        <option 
+            value="{{ s.id }}"
+            data-class-id="{{ s.class_id.id }}"
+            data-fees="{{ s.class_id.fees }}"
+        >
+            {{ s.f_name }} {{ s.l_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <!-- Class (AUTO + LOCKED) -->
+    <label>Class</label>
+    <select name="class_id" id="classSelect" required disabled>
+        <option value="">Class</option>
+        {% for c in classes %}
+        <option value="{{ c.id }}">
+            {{ c.class_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <!-- Total Fees -->
+    <label>Total Fees</label>
+    <input type="number" name="total_fees" id="totalFees" readonly>
+
+    <!-- Payment Mode -->
+    <label>Payment Mode</label>
+    <select name="payment_mode">
+        <option value="FULL">Full</option>
+        <option value="PART">Part</option>
+    </select>
+
+    <!-- Paid -->
+    <label>Paid Amount</label>
+    <input type="number" name="paid_amount" required>
+
+    <button type="submit">Save Fees</button>
+</form>
+
+<script>
+function setStudentData(select) {
+    let option = select.options[select.selectedIndex];
+
+    let classId = option.dataset.classId;
+    let fees = option.dataset.fees;
+
+    document.getElementById("classSelect").value = classId;
+    document.getElementById("totalFees").value = fees;
+}
+</script>
+
+{% endblock content %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="form-page">
+    <div class="form-box" style="max-width:500px;">
+
+        <h2>Import Students From Excel</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-row">
+                <input type="file"
+                       name="excel_file"
+                       accept=".xlsx"
+                       required>
+            </div>
+
+            <button type="submit">
+                Upload Excel File
+            </button>
+
+        </form>
+
+        <p style="margin-top:15px; font-size:13px; color:#9ca3af;">
+            Supported format: <b>.xlsx</b>
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

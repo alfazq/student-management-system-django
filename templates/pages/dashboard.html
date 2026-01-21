@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+   <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">Academy</h2>
+        <ul>
+            <li>
+                <a href="{% url 'add' %}"> Add Student</a></li>
+            <li><a href="{% url 'excel_add' %}"> Add from Excel</a></li>
+            <li><a href="{% url 'fees' %}"> Fees</a></li>
+            <li><a href="{% url 'fees_view' %}"> Fees List</a></li>
+            <li><a href="{% url 'listall' %}"> Total Students</a></li>
+             <li><a href="{% url 'logout_user' %}"> Logout</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <h1>Dashboard</h1>
+
+        <div class="cards">
+            <div class="card blue">
+                <h3>Total Students</h3>
+                <p>{{all_count}}</p>
+            </div>
+            {% for cls in data1 %}
+            <div class="card green">
+                <h3>{{ cls.class_name }}</h3>
+                <p>{{ cls.student.count }}</p>
+            </div>
+            {% endfor %}
+            
+            <div class="card red">
+                <h3>Fees Pending</h3>
+                <p>₹1,20,000</p>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+{% endblock content %}

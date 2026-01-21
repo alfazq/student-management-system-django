@@ -1,0 +1,518 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1f2933, #111827);
+    color: #fff;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background: #0f172a;
+    padding: 25px;
+    animation: slideIn 1s ease;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 24px;
+    color: #38bdf8;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 14px 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.4s;
+    background: rgba(255,255,255,0.05);
+}
+
+.sidebar ul li:hover {
+    background: #38bdf8;
+    color: #000;
+    transform: translateX(10px);
+}
+
+.logout {
+    background: #ef4444;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.main h1 {
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    transition: 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    animation: fadeUp 1s ease forwards;
+}
+
+.card:hover {
+    transform: rotateY(15deg) rotateX(8deg) scale(1.05);
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+/* Card Colors */
+.blue { background: linear-gradient(135deg, #2563eb, #1e40af); }
+.green { background: linear-gradient(135deg, #22c55e, #15803d); }
+.purple { background: linear-gradient(135deg, #a855f7, #6b21a8); }
+.orange { background: linear-gradient(135deg, #f97316, #c2410c); }
+.pink { background: linear-gradient(135deg, #ec4899, #9d174d); }
+.teal { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+.dark { background: linear-gradient(135deg, #334155, #020617); }
+.red { background: linear-gradient(135deg, #ef4444, #7f1d1d); }
+
+/* Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+/* ===============================
+   LOGIN FORM – HARD ANIMATION
+   ADD BELOW EXISTING CSS
+================================ */
+
+/* Full screen center wrapper */
+.login-page {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #1e293b, #020617);
+    z-index: 999;
+    overflow: hidden;
+}
+
+/* Animated glow background */
+.login-page::before {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(56,189,248,0.45), transparent 70%);
+    filter: blur(130px);
+    animation: glowPulse 4s infinite alternate;
+}
+
+/* Login box */
+.login-box {
+    position: relative;
+    width: 400px;
+    padding: 45px 40px;
+    border-radius: 22px;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(18px);
+    box-shadow:
+        0 35px 90px rgba(0,0,0,0.8),
+        inset 0 0 0 1px rgba(255,255,255,0.05);
+    animation: hardEntry 1.2s cubic-bezier(.25,.9,.3,1.3);
+}
+
+/* Heading */
+.login-box h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #38bdf8;
+}
+
+/* Inputs */
+.login-box input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.login-box input:focus {
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 2px #38bdf8;
+}
+
+/* Button */
+.login-box button {
+    width: 100%;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    transition: 0.4s;
+}
+
+.login-box button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 15px 40px rgba(56,189,248,0.6);
+}
+
+/* Animations */
+@keyframes hardEntry {
+    0% {
+        opacity: 0;
+        transform: scale(0.6) rotateX(30deg) translateY(80px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.05) rotateX(-5deg);
+    }
+    100% {
+        transform: scale(1) rotateX(0);
+    }
+}
+
+@keyframes glowPulse {
+    from {
+        transform: scale(0.9);
+        opacity: 0.6;
+    }
+    to {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+/* ===============================
+   ADD STUDENT FORM – DASH THEME
+   (PASTE AT END OF EXISTING CSS)
+================================ */
+
+/* Page wrapper */
+.form-page {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+    animation: fadeUp 0.8s ease;
+}
+
+/* Form card */
+.form-box {
+    width: 850px;
+    background: rgba(15, 23, 42, 0.95);
+    padding: 35px 40px;
+    border-radius: 22px;
+    box-shadow:
+        0 25px 60px rgba(0,0,0,0.7),
+        inset 0 0 0 1px rgba(255,255,255,0.05);
+    animation: formPop 0.9s cubic-bezier(.25,.9,.3,1.2);
+}
+
+/* Title */
+.form-box h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-size: 28px;
+    color: #38bdf8;
+    letter-spacing: 0.5px;
+}
+
+/* Row layout */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+/* Inputs */
+.form-box input,
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border-radius: 12px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.form-box input::placeholder,
+.form-box textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* Focus */
+.form-box input:focus,
+.form-box select:focus,
+.form-box textarea:focus {
+    background: rgba(255,255,255,0.12);
+    box-shadow: 0 0 0 2px #38bdf8;
+}
+
+/* Textareas */
+.form-box textarea {
+    resize: none;
+    height: 90px;
+    margin-top: 10px;
+}
+
+/* Select arrow fix */
+.form-box select {
+    cursor: pointer;
+}
+
+/* Button */
+.form-box button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 14px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    transition: 0.4s;
+}
+
+.form-box button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(56,189,248,0.6);
+}
+
+/* Animations */
+@keyframes formPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.9) translateY(40px);
+    }
+    60% {
+        opacity: 1;
+        transform: scale(1.03);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+.sidebar ul li a {
+    text-decoration: none !important;
+}
+/* Sidebar link text color fix */
+.sidebar ul li a {
+    color: #ffffff !important;   /* white text */
+    text-decoration: none;
+}
+
+/* Hover par bhi white hi rahe (jab tak background change na ho) */
+.sidebar ul li:hover a {
+    color: #000 !important;      /* hover pe black (tumhare design ke hisab se) */
+}
+/* Fix select dropdown text visibility */
+.form-box select {
+    background-color: #1e293b;   /* dark bg */
+    color: #ffffff;              /* text visible */
+}
+
+/* Dropdown options */
+.form-box select option {
+    background-color: #1e293b;   /* dark option bg */
+    color: #ffffff;              /* white text */
+}
+
+/* Hover / selected option */
+.form-box select option:hover,
+.form-box select option:checked {
+    background-color: #38bdf8;   /* highlight color */
+    color: #000;
+}
+/* ===============================
+   SIDEBAR <a> AS BUTTON FIX
+   (FINAL – ADD AT END)
+================================ */
+
+/* Sidebar ke andar sab <a> ko button banao */
+.sidebar ul li a {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    padding: 14px 15px;
+    border-radius: 10px;
+
+    color: #ffffff;
+    text-decoration: none !important;
+
+    background: rgba(255,255,255,0.05);
+    transition: all 0.4s ease;
+}
+
+/* Hover same as li hover */
+.sidebar ul li a:hover {
+    background: #38bdf8;
+    color: #000;
+    transform: translateX(10px);
+}
+
+/* Logout special red hover */
+.sidebar ul li.logout a:hover {
+    background: #ef4444;
+    color: #fff;
+}
+/* ===============================
+   FEES FORM – DARK DASH THEME
+================================ */
+
+form {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px 40px;
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 22px;
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.7),
+        inset 0 0 0 1px rgba(255,255,255,0.05);
+    animation: feesPop 0.8s ease;
+}
+
+/* Labels */
+form label {
+    display: block;
+    margin-bottom: 6px;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #cbd5f5;
+    letter-spacing: 0.4px;
+}
+
+/* Inputs & Select */
+form input,
+form select {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+    transition: 0.3s;
+}
+
+form input::placeholder {
+    color: #9ca3af;
+}
+
+/* Focus */
+form input:focus,
+form select:focus {
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 0 2px #38bdf8;
+}
+
+/* Select options */
+form select option {
+    background: #020617;
+    color: #ffffff;
+}
+
+/* Total fees highlight */
+#totalFees {
+    font-weight: bold;
+    color: #22c55e;
+    background: rgba(34,197,94,0.12);
+}
+
+/* Button */
+form button {
+    width: 100%;
+    margin-top: 28px;
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    transition: 0.35s;
+}
+
+form button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(56,189,248,0.6);
+}
+
+/* Animation */
+@keyframes feesPop {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
